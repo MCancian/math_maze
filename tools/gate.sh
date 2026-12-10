@@ -4,6 +4,7 @@
 # Usage:
 #   tools/gate.sh                  # full: editor import, then both harnesses
 #   tools/gate.sh <_test_name>     # one test, e.g. tools/gate.sh _test_music
+#   tools/gate.sh _test_check_red  # the deliberate red: a _canaries() key, never in the full run
 #
 # Exits: 0/1 the suite; 2 no such test, bad usage, godot missing, no project.godot;
 #        3 commits on local `main`; 4 this tree left the branch its session claimed;

@@ -6,7 +6,8 @@ extends SceneTree
 ##   godot --headless --path . -s res://tools/test_save_and_level.gd [-- --test=<_test_name>]
 ## Each test in _tests() runs standalone (own setup). A failure prints `FAIL: <test>: <message>`
 ## on stdout; the finish line is `SaveManager/LevelData tests: N failure(s)`; exit 0/1; an
-## unknown --test name exits 2.
+## unknown --test name exits 2. A name in _canaries() runs ONLY when selected by --test: never part
+## of the full run.
 
 const UserDir := preload("res://autoload/user_dir.gd")
 
@@ -22,9 +23,18 @@ func _tests() -> Dictionary:
         "_test_save_manager_helpers": _test_save_manager_helpers,
     }
 
+## Deliberately failing units, OUTSIDE ordinary discovery: the full run never sees them. revue.toml
+## `[check] red` selects one by name to prove a red names its unit (`revue check`).
+func _canaries() -> Dictionary:
+    return {
+        "_test_check_red": _test_check_red,
+    }
+
 func _init() -> void:
     var tests := _tests()
     var only := _requested_test()
+    if only != "" and _canaries().has(only):
+        tests = _canaries()
     if only != "" and not tests.has(only):
         print("no test named '%s' in tools/test_save_and_level.gd" % only)
         quit(2)
@@ -71,6 +81,9 @@ func _restore_existing_save() -> void:
             f.close()
     elif FileAccess.file_exists(save_path):
         DirAccess.remove_absolute(save_path)
+
+func _test_check_red() -> void:
+    _check(false, "deliberate red (revue check's red unit); a canary, never in _tests()")
 
 func _test_level_stars() -> void:
     var level = load("res://data/levels/level_data.gd").new()

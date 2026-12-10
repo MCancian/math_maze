@@ -61,14 +61,15 @@ model changes upstream. `revue.toml` and the generated block below hold the ids.
 | `decoy_env` | `MM_USER_DIR` | Forced to an EMPTY DECOY dir in every sandbox. The GAME honours it (`autoload/user_dir.gd`), so a seat running `godot` by hand still writes its save and settings into the decoy, never the live ones. `XDG_DATA_HOME` would not work under the flatpak. A decoy, not a jail. |
 | `safety_invariant` | *"write nothing outside this repo clone, the gate's own temp dir, and revue's round cache; never unset or repoint `MM_USER_DIR`"* | Goes into every brief VERBATIM. |
 | `clearance.max_fix_lines` | `40` (revue's default, chosen knowingly) | A fully trailered `Review-fix:` delta this size or smaller clears without a re-sweep. |
-| `labels.risk` | `risk-bearing` | The PR label that adds the risk roles and owes stage 2. USER only. |
 | `labels.skip` | `quick`, `docs-only` | No round at all. |
-| `labels.stage2_label` | *empty* | Stage 2 is owed on `labels.risk`; a second label would only be another way to not launch. |
-| `roles.always` | `independent-derivation`, `reproduction` | Every PR. This IS the light set. |
-| `roles.risk` | `coverage-analysis`, `adversarial-analysis`, `adversarial-probes`, `mutation` | Added by `risk-bearing`. |
-| `roles.path_rules` | `[]` | No path adds a role. |
-| `roles.light` | *disabled* (`confined_to = []`) | Deliberate: `always` is already the light pair, and a path-confined light rule would make a PR touching one file outside its list silently HEAVIER. |
+| `labels.stage2_label` | *empty* | Stage 2 is owed on `levels.elevated.label`; a second label would only be another way to not launch. |
+| `levels.standard.roles` | `independent-derivation`, `reproduction` | Every PR. This IS the light pair — the USER's "light route" is revue's `standard` level. |
+| `levels.standard.path_rules` | `[]` | No path adds a role. |
+| `levels.light` | *disabled* (`confined_to = []`, `roles = []`) | Deliberate: `standard` already holds the light pair, and a path-confined light level would make a PR touching one file outside its list silently HEAVIER. |
+| `levels.elevated.label` | `risk-bearing` | The PR label that adds the risk roles and owes stage 2. USER only. |
+| `levels.elevated.roles` | `coverage-analysis`, `adversarial-analysis`, `adversarial-probes`, `mutation` | Added by `risk-bearing`. |
 | `roles.no_code` | `*.md`, `design/`, `=LICENSE` → drop `mutation` | A prose-only range cannot cover `mutation`. The light pair is never dropped. |
+| `check.green` / `check.red` | `tools/gate.sh` / `tools/gate.sh _test_check_red` | `revue check` runs both in a disposable clone and records `<round_root>/check.json`; `plan` seats no execution role without a record matching the gate, config and revue. Red = a `_canaries()` key in `tools/test_save_and_level.gd`, never in `_tests()`, so the full gate stays green. Gate, config or revue changed → rerun `revue check`. |
 | `defaults.seats` | `* = claude` | Every stage-1 role on the implementer's own family (USER 2026-09-07, accepted knowingly). |
 | `defaults.fallback` | `claude:sonnet` | ONE launch a dead seat falls to. A second death is a dead seat → PARK. |
 | `defaults.stage2` | *unset* | The cold reader: revue's shipped `pi` seat, so the id lives upstream only. |
@@ -85,7 +86,7 @@ launch would use, which is why an inherited seat still shows its id.
 | role | spec | model | conc | timeout | note |
 |---|---|---|---|---|---|
 | * | claude | sonnet | 3 | 25m | every role with no seat of its own |
-| cold-read | pi:openai-codex/gpt-6-astra | openai-codex/gpt-6-astra | 2 | 35m | stage 2 |
+| cold-read | pi:openai-codex/gpt-6.1-sol | openai-codex/gpt-6.1-sol | 2 | 35m | stage 2 |
 | fallback | claude:sonnet | sonnet | 3 | 25m | one launch a dead seat falls to |
 <!-- revue-seats:end -->
 

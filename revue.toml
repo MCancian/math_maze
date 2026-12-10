@@ -24,21 +24,37 @@ safety_invariant = "write nothing outside this repo clone, the gate's own temp d
 clearance = { max_fix_lines = 40 }
 
 [labels]
-risk = "risk-bearing"            # PR label, applied by USER only
 skip = ["quick", "docs-only"]
-stage2_label = ""                # stage 2 is owed on `labels.risk`, not on a second label
+stage2_label = ""                # stage 2 is owed on `levels.elevated.label`, not on a second label
+
+# USER 2026-09-07: every PR takes the light PAIR. revue's own `light` level is path-confined, so the
+# pair lives on `standard` (every PR not confined to `levels.light`) and `light` is disabled.
+[levels.light]
+# Disabled on purpose: a light level confined to a path list would make a PR touching one file
+# outside it silently HEAVIER (and `plan --full` would seat the wrong set).
+confined_to = []
+roles = []
+
+[levels.standard]
+roles = ["independent-derivation", "reproduction"]
+path_rules = []
+
+[levels.elevated]
+label = "risk-bearing"           # PR label, applied by USER only
+roles = ["coverage-analysis", "adversarial-analysis", "adversarial-probes", "mutation"]
 
 [roles]
-always = ["independent-derivation", "reproduction"]          # USER 2026-09-07: every PR is light
-risk = ["coverage-analysis", "adversarial-analysis", "adversarial-probes", "mutation"]
-path_rules = []
-# Disabled on purpose: `always` IS the light set. A light rule confined to a path list would make
-# a PR touching one file outside it silently HEAVIER (and `plan --full` would seat the wrong set).
-light = { confined_to = [], roles = [] }
 # revue's default shape plus design/: a prose-only range cannot cover `mutation`, so it is dropped.
 # The light pair is never dropped.
 no_code = { confined_to = ["*.md", "design/", "=LICENSE"], drop = ["mutation"] }
 stage2 = "cold-read"
+
+# `revue check` runs both in a disposable clone before any execution seat is planned. `red` is a
+# deliberately failing unit kept OUT of `_tests()` (tools/test_save_and_level.gd `_canaries()`), so
+# the full gate never runs it; only its name selects it.
+[check]
+green = "tools/gate.sh"
+red = "tools/gate.sh _test_check_red"
 
 [defaults]
 # USER 2026-09-07: the implementer's own family on every stage-1 seat, accepted knowingly.

@@ -34,6 +34,7 @@ func _tests() -> Dictionary:
         "_test_dark_maze_config": _test_dark_maze_config,
         "_test_dark_maze_runtime": _test_dark_maze_runtime,
         "_test_lit_maze_after_dark": _test_lit_maze_after_dark,
+        "_test_easy_maze_7x7_4keys": _test_easy_maze_7x7_4keys,
     }
 
 func _ready() -> void:
@@ -208,8 +209,8 @@ func _test_dark_maze_config() -> void:
             f_bound = true
     _check(f_bound, "flashlight action should be bound to F")
 
-func _spawn_level(maze_cfg: MazeConfig) -> Node:
-    GameManager.current_level = GEN_05
+func _spawn_level(maze_cfg: MazeConfig, level_data: LevelData = GEN_05) -> Node:
+    GameManager.current_level = level_data
     GameManager.maze = maze_cfg
     GameManager.math = ADDITION
     GameManager.reset_run(1)
@@ -286,6 +287,36 @@ func _test_dark_maze_runtime() -> void:
     _check(keys.size() > 0 and glowing == keys.size(), "dark maze keys should glow")
 
     await _despawn_level(level)
+
+## Every level at Easy: 7 × 7-cell maze, 4 keys placed and required, door shut until the 4th key.
+## Keys collected through the key's own solved path; the door is probed, never opened (win() changes scene).
+func _test_easy_maze_7x7_4keys() -> void:
+    const CELLS := 7
+    const KEYS := 4
+    _check(EASY_MAZE.maze_size + 3 == CELLS, "easy maze should be %d cells across" % CELLS)
+    _check(EASY_MAZE.keys_required == KEYS, "easy maze should require %d keys" % KEYS)
+    _check(is_zero_approx(EASY_MAZE.braid_factor), "easy maze should stay loop-free")
+    var grid_span := (2 * CELLS + 1) * LevelBuilder.CELL
+    for data: LevelData in GameManager.LEVELS:
+        var tag := "easy %s" % data.id
+        var level: Node = await _spawn_level(EASY_MAZE, data)
+        var floor: CSGBox3D = level.get_node("Floor")
+        _check(is_equal_approx(floor.size.x, grid_span) and is_equal_approx(floor.size.z, grid_span),
+            "%s should build a %d × %d-cell maze (floor %.0f, got %s)" % [tag, CELLS, CELLS, grid_span, floor.size])
+        var keys := get_tree().get_nodes_in_group("key")
+        _check(keys.size() == KEYS, "%s should place %d keys, placed %d" % [tag, KEYS, keys.size()])
+        _check(GameManager.keys_required == KEYS, "%s should require %d keys, requires %d" % [tag, KEYS, GameManager.keys_required])
+        var door: Node = level.get_node("Door")
+        var player: Node = _player()
+        if player and keys.size() == KEYS:
+            for i in KEYS:
+                door._on_body_entered(player)
+                _check(not door.is_open, "%s door should stay shut with %d of %d keys" % [tag, i, KEYS])
+                _check(not GameManager.has_required_keys(), "%s should not have the required keys at %d" % [tag, i])
+                keys[i]._on_solved()
+            _check(GameManager.keys_collected == KEYS, "%s should count %d collected keys" % [tag, KEYS])
+            _check(GameManager.has_required_keys(), "%s door should accept the 4th key" % tag)
+        await _despawn_level(level)
 
 ## Standalone: spawns a dark level first, so the shared Environment has been through _apply_darkness.
 func _test_lit_maze_after_dark() -> void:

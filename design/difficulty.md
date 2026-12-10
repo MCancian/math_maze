@@ -26,6 +26,7 @@ Rules for every math mode:
 | Size | 7 × 7 cells | 7 × 7 cells | 9 × 9 cells |
 | Loops | none, one route | moderately looped | heavily looped |
 | Keys required | 4 | 2 | 3 |
+| Keys held by | princesses, each in her own gown | glowing orbs | glowing orbs |
 | Lighting | lit | dark, flashlight | dark, flashlight |
 | Creature | cat, silent | slime, silent | shadow with red eyes, growl and heartbeat |
 | Music | bouncy "explore" | minor-key "spooky" | darker "dread" |
@@ -45,6 +46,10 @@ always reachable.
   as Medium and needs four keys, more than any other setting. What keeps it gentle is
   everything else: one route with no loops, full light, a friendly silent cat and bouncy
   music.
+- **Princesses hold the keys on Easy** (USER ruling, 2026-12-10). Each princess stands
+  holding a small gold key. Touch her, solve her problem, and she hands it over; then she
+  stays standing, but has nothing more to give. Medium and Hard keep the glowing orbs. A
+  maze setting that names an unknown key holder falls back to the orb, with a warning.
 - **Keys always fit the maze.** A settings choice can never produce a maze with fewer
   keys than the door demands.
 

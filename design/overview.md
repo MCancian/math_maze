@@ -8,8 +8,9 @@ lock; the maze is the door.
 The core loop:
 
 1. Walk the maze corridors.
-2. Touch a glowing orb. A math problem appears.
-3. Solve it to earn a key.
+2. Find a key holder and touch it: a glowing orb, or on Easy a princess holding a key.
+   A math problem appears.
+3. Solve it to earn the key.
 4. Collect the number of keys the maze difficulty requires.
 5. Reach the exit door and walk through it to win.
 
@@ -37,7 +38,7 @@ to lose a run.
 
 ## Decisions
 
-- **Arithmetic gates progress, not reflexes.** Every locked thing (orb, dead flashlight,
+- **Arithmetic gates progress, not reflexes.** Every locked thing (orb or princess, dead flashlight,
   monster catch) is opened by a correct answer, never by speed or aim.
 - **Kids first.** Easy is bright, quiet and friendly; fear and pressure are added only on
   the harder settings, and only ever as a math interruption.

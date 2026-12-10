@@ -1,0 +1,231 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scenes/actors/visuals/princess.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_gown"]
+albedo_color = Color(0.98, 0.45, 0.72, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.4, 0.18, 0.3, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(1, 0.84, 0.72, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(0.35, 0.28, 0.24, 1)
+emission_energy_multiplier = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_hair"]
+albedo_color = Color(0.62, 0.38, 0.16, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(1, 0.82, 0.2, 1)
+metallic = 0.6
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.7, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.1, 0.07, 0.08, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_pink"]
+albedo_color = Color(1, 0.55, 0.6, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_gown"]
+top_radius = 0.16
+bottom_radius = 0.48
+height = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh_bodice"]
+top_radius = 0.15
+bottom_radius = 0.17
+height = 0.32
+
+[sub_resource type="SphereMesh" id="Mesh_ball"]
+radius = 0.19
+height = 0.38
+
+[sub_resource type="SphereMesh" id="Mesh_hair"]
+radius = 0.21
+height = 0.42
+
+[sub_resource type="CapsuleMesh" id="Mesh_hair_back"]
+radius = 0.15
+height = 0.55
+
+[sub_resource type="CylinderMesh" id="Mesh_neck"]
+top_radius = 0.05
+bottom_radius = 0.055
+height = 0.12
+
+[sub_resource type="CapsuleMesh" id="Mesh_arm"]
+radius = 0.045
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_crown"]
+top_radius = 0.12
+bottom_radius = 0.1
+height = 0.08
+
+[sub_resource type="CylinderMesh" id="Mesh_crown_point"]
+top_radius = 0.0
+bottom_radius = 0.035
+height = 0.08
+
+[sub_resource type="TorusMesh" id="Mesh_key_bow"]
+inner_radius = 0.035
+outer_radius = 0.07
+
+[sub_resource type="BoxMesh" id="Mesh_key_shaft"]
+size = Vector3(0.03, 0.2, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_key_tooth"]
+size = Vector3(0.06, 0.03, 0.03)
+
+[node name="Princess" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Gown" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+mesh = SubResource("Mesh_gown")
+material_override = SubResource("Mat_gown")
+
+[node name="Bodice" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("Mesh_bodice")
+material_override = SubResource("Mat_gown")
+
+[node name="LeftSleeve" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, -0.19, 1.1, 0)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_gown")
+
+[node name="RightSleeve" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0.19, 1.1, 0)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_gown")
+
+[node name="LeftUpperArm" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.97, 0)
+mesh = SubResource("Mesh_arm")
+material_override = SubResource("Mat_skin")
+
+[node name="RightUpperArm" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.97, 0)
+mesh = SubResource("Mesh_arm")
+material_override = SubResource("Mat_skin")
+
+[node name="LeftForearm" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.16, 0.84, 0.13)
+mesh = SubResource("Mesh_arm")
+material_override = SubResource("Mat_skin")
+
+[node name="RightForearm" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.16, 0.84, 0.13)
+mesh = SubResource("Mesh_arm")
+material_override = SubResource("Mat_skin")
+
+[node name="LeftHand" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, -0.11, 0.86, 0.28)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_skin")
+
+[node name="RightHand" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0.11, 0.86, 0.28)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_skin")
+
+[node name="Neck" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("Mesh_neck")
+material_override = SubResource("Mat_skin")
+
+[node name="Head" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_skin")
+
+[node name="Hair" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, -0.06)
+mesh = SubResource("Mesh_hair")
+material_override = SubResource("Mat_hair")
+
+[node name="HairBack" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 0, 1.16, -0.13)
+mesh = SubResource("Mesh_hair_back")
+material_override = SubResource("Mat_hair")
+
+[node name="LeftEye" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.16, 0, 0, 0, 0.2, 0, 0, 0, 0.12, -0.065, 1.39, 0.175)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_dark")
+
+[node name="RightEye" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.16, 0, 0, 0, 0.2, 0, 0, 0, 0.12, 0.065, 1.39, 0.175)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_dark")
+
+[node name="LeftCheek" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.2, 0, 0, 0, 0.14, 0, 0, 0, 0.1, -0.11, 1.33, 0.15)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_pink")
+
+[node name="RightCheek" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.2, 0, 0, 0, 0.14, 0, 0, 0, 0.1, 0.11, 1.33, 0.15)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_pink")
+
+[node name="Smile" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.25, 0, 0, 0, 0.06, 0, 0, 0, 0.08, 0, 1.3, 0.18)
+mesh = SubResource("Mesh_ball")
+material_override = SubResource("Mat_pink")
+
+[node name="Crown" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("Mesh_crown")
+material_override = SubResource("Mat_gold")
+
+[node name="CrownPointL" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 1.67, 0.06)
+mesh = SubResource("Mesh_crown_point")
+material_override = SubResource("Mat_gold")
+
+[node name="CrownPointC" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.68, 0.1)
+mesh = SubResource("Mesh_crown_point")
+material_override = SubResource("Mat_gold")
+
+[node name="CrownPointR" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 1.67, 0.06)
+mesh = SubResource("Mesh_crown_point")
+material_override = SubResource("Mat_gold")
+
+[node name="HeldKey" type="Node3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.3)
+
+[node name="Bow" type="MeshInstance3D" parent="Body/HeldKey"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.09, 0)
+mesh = SubResource("Mesh_key_bow")
+material_override = SubResource("Mat_gold")
+
+[node name="Shaft" type="MeshInstance3D" parent="Body/HeldKey"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+mesh = SubResource("Mesh_key_shaft")
+material_override = SubResource("Mat_gold")
+
+[node name="ToothA" type="MeshInstance3D" parent="Body/HeldKey"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.12, 0)
+mesh = SubResource("Mesh_key_tooth")
+material_override = SubResource("Mat_gold")
+
+[node name="ToothB" type="MeshInstance3D" parent="Body/HeldKey"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.07, 0)
+mesh = SubResource("Mesh_key_tooth")
+material_override = SubResource("Mat_gold")

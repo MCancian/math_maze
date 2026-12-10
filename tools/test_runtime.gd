@@ -35,6 +35,7 @@ func _tests() -> Dictionary:
         "_test_dark_maze_runtime": _test_dark_maze_runtime,
         "_test_lit_maze_after_dark": _test_lit_maze_after_dark,
         "_test_easy_maze_7x7_4keys": _test_easy_maze_7x7_4keys,
+        "_test_princess_key_holders": _test_princess_key_holders,
     }
 
 func _ready() -> void:
@@ -317,6 +318,68 @@ func _test_easy_maze_7x7_4keys() -> void:
             _check(GameManager.keys_collected == KEYS, "%s should count %d collected keys" % [tag, KEYS])
             _check(GameManager.has_required_keys(), "%s door should accept the 4th key" % tag)
         await _despawn_level(level)
+
+## Easy keys are held by princesses (each in her own gown); Medium/Hard keep the orb; an
+## unknown holder name falls back to the orb. Solving a princess hands over her key, and she
+## stays standing, no longer a key and no longer interactive.
+func _test_princess_key_holders() -> void:
+    _check(MazeConfig.new().key_holder == &"orb", "a maze config without a key holder should default to the orb")
+    _check(EASY_MAZE.key_holder == &"princess", "easy maze keys should be held by princesses")
+    for pair in [[MEDIUM_MAZE, "medium"], [HARD_MAZE, "hard"]]:
+        var orb_level: Node = await _spawn_level(pair[0])
+        var orbs := get_tree().get_nodes_in_group("key")
+        _check(orbs.size() > 0, "%s maze should place keys" % pair[1])
+        for key in orbs:
+            _check(_is_orb(key) and not key.has_node("Princess"), "%s keys should stay glowing orbs" % pair[1])
+        await _despawn_level(orb_level)
+
+    var unknown: MazeConfig = EASY_MAZE.duplicate()
+    unknown.key_holder = &"dragon"
+    _check(unknown.resolved_key_holder() == &"orb", "unknown key holder should fall back to the orb")
+    var fallback_level: Node = await _spawn_level(unknown)
+    for key in get_tree().get_nodes_in_group("key"):
+        _check(_is_orb(key) and not key.has_node("Princess"), "unknown key holder keys should be orbs")
+    await _despawn_level(fallback_level)
+
+    var level: Node = await _spawn_level(EASY_MAZE)
+    var keys := get_tree().get_nodes_in_group("key")
+    _check(keys.size() == EASY_MAZE.keys_required, "easy maze should place %d keys, placed %d" % [EASY_MAZE.keys_required, keys.size()])
+    var gowns := {}
+    for key in keys:
+        _check(key.has_node("Princess") and not _is_orb(key), "every easy key should be a princess, not an orb")
+        var princess: Node = key.get_node_or_null("Princess")
+        if princess:
+            _check(princess.has_key(), "a princess should start out holding her key")
+            gowns[princess.gown_color()] = true
+    _check(gowns.size() == keys.size(), "each princess should wear a different gown (%d colours for %d)" % [gowns.size(), keys.size()])
+
+    var player: Node = _player()
+    if player and keys.size() > 0 and keys[0].has_node("Princess"):
+        var key: Node = keys[0]
+        var princess: Node = key.get_node("Princess")
+        key._on_body_entered(player)
+        _check(player.is_interacting, "touching a princess should freeze the player for the problem")
+        key._on_solved()
+        await get_tree().process_frame
+        await get_tree().process_frame
+        _check(GameManager.keys_collected == 1, "solving a princess's problem should add a key")
+        _check(not player.is_interacting, "solving should release the player")
+        _check(is_instance_valid(key) and key.is_inside_tree(), "the princess should stay standing after giving her key")
+        if is_instance_valid(key):
+            _check(not princess.has_key(), "the princess's held key should be gone")
+            _check(not key.is_in_group("key"), "a princess who gave her key should no longer count as a key")
+            _check(get_tree().get_nodes_in_group("key").size() == keys.size() - 1, "remaining key count should drop by one")
+            _check(not key.monitoring, "a princess who gave her key should stop watching for the player")
+            key._on_body_entered(player)
+            _check(not player.is_interacting, "touching her again should not open another problem")
+            _check(GameManager.keys_collected == 1, "touching her again should not add a key")
+    await _despawn_level(level)
+
+func _is_orb(key: Node) -> bool:
+    for child in key.get_children():
+        if child is MeshInstance3D:
+            return true
+    return false
 
 ## Standalone: spawns a dark level first, so the shared Environment has been through _apply_darkness.
 func _test_lit_maze_after_dark() -> void:

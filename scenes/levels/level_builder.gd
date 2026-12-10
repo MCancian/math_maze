@@ -76,6 +76,7 @@ static func build(root: Node3D, info: Dictionary, maze_cfg: MazeConfig, set_piec
     for i in want:
         var key := KEY.instantiate()
         key.position = _cell_world(spots[i], w, h, 1.0)
+        key.rotation.y = _facing_open(grid, spots[i])
         root.add_child(key)
         placed += 1
 
@@ -101,6 +102,16 @@ static func _grid_world(gx: int, gy: int, w: int, h: int, y: float) -> Vector3:
 
 static func _cell_world(cell: Vector2i, w: int, h: int, y: float) -> Vector3:
     return _grid_world(2 * cell.x + 1, 2 * cell.y + 1, w, h, y)
+
+## Yaw that turns a key's front (+Z) toward the first open side of its cell, so a
+## princess faces the corridor she is reached from instead of a wall.
+static func _facing_open(grid: Array, cell: Vector2i) -> float:
+    var gx := 2 * cell.x + 1
+    var gy := 2 * cell.y + 1
+    for d: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, 0)]:
+        if grid[gy + d.y][gx + d.x] == 0:
+            return atan2(float(d.x), float(d.y))
+    return 0.0
 
 static func _monster_spawn_cell(info: Dictionary) -> Vector2i:
     var dist: Dictionary = info["dist"]

@@ -23,9 +23,9 @@ Rules for every math mode:
 
 | | Easy | Medium | Hard |
 | --- | --- | --- | --- |
-| Size | 4 × 4 cells | 7 × 7 cells | 9 × 9 cells |
+| Size | 7 × 7 cells | 7 × 7 cells | 9 × 9 cells |
 | Loops | none, one route | moderately looped | heavily looped |
-| Keys required | 1 | 2 | 3 |
+| Keys required | 4 | 2 | 3 |
 | Lighting | lit | dark, flashlight | dark, flashlight |
 | Creature | cat, silent | slime, silent | shadow with red eyes, growl and heartbeat |
 | Music | bouncy "explore" | minor-key "spooky" | darker "dread" |
@@ -41,6 +41,10 @@ always reachable.
   reverse.
 - **Whole-number answers only**, so the answer box never needs decimals and a fraction
   question still has one obviously right answer.
+- **Easy is a real search, not a quick dash** (USER ruling, 2026-12-10). Easy is as big
+  as Medium and needs four keys, more than any other setting. What keeps it gentle is
+  everything else: one route with no loops, full light, a friendly silent cat and bouncy
+  music.
 - **Keys always fit the maze.** A settings choice can never produce a maze with fewer
   keys than the door demands.
 
